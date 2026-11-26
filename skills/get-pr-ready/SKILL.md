@@ -7,7 +7,7 @@ description: Fix CI failures and address review feedback on an existing PR. Use 
 
 Use the given PR or the current branch's PR. Follow repository instructions and preserve local work.
 
-Run synchronously in this session: wait for `gh` watches in the foreground. If that’s not possible, report what’s pending; don’t switch to async or schedule a recheck.
+Run synchronously in this session: wait for `gh` watches in the foreground. If a watch times out or disconnects, refresh its status and resume watching while the check or review is queued or running. End the wait when it finishes, the PR revision changes, or a concrete blocker prevents further progress, such as required human action or a tool failure that persists after retrying. Report the specific blocker and what remains pending. Don’t switch to async or schedule a recheck.
 
 1. Confirm the repository and PR's head branch. Use `gh` to inspect failed checks, reviews, and inline review threads, including replies and outdated threads. Paginate every collection, including comments within threads.
 2. Fetch the PR's base branch from the base repository. If its latest tip is not an ancestor of the PR head, merge it into the PR branch and resolve conflicts, even if GitHub reports no conflicts. Follow repository history policy; do not rewrite published history without authorization.

@@ -14,6 +14,8 @@ After successful pushes, reply in each addressed inline thread with the change, 
 
 Recheck the latest base/head, checks, and feedback. Address actionable issues before waiting for required checks and already-triggered review automation, including advisory automation. Confirm a review was published for the exact revision; use its base/head marker when available rather than the movable GitHub review commit ID. Recheck new findings and unresolved blockers; carry forward settled decisions and unchanged coverage unless the diff or new evidence invalidates them.
 
+Wait in the foreground. If a watch times out or disconnects, refresh its status and resume waiting in the same session while the check or review is still queued or running.
+
 ## Ready state and limits
 
 The PR is ready only when its head includes the freshly fetched base tip, required checks pass, required reviews are approved, and no actionable feedback or required acceptance gap remains. Report human or external blockers rather than pushing or triggering a review just to get a different verdict. Disclose advisory gaps separately.
