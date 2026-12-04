@@ -40,6 +40,26 @@ The body includes coverage/reasoning, the baseline link on follow-ups, full pinn
 
 Check freshness immediately before posting and after publication. Skip only an equivalent publication by the same reviewer for the same revisions. Confirm responses and refetch history after uncertain submissions; never retry blindly. If publication fails, post a deduplicated **Review automation failure** comment only when the PR is still current, open, and non-draft. Return the grade/completeness, finding counts, and review URL or reason nothing was published.
 
+## Private GitHub evidence
+
+The skill reads linked issues and downloads needed screenshots during review. Raw private attachment URLs can return 404 even when the token can read the PR. GitHub's rendered description provides signed URLs; the skill uses the [GitHub API](https://docs.github.com/en/rest/pulls/pulls#get-a-pull-request) to get them.
+
+The example uses one `GITHUB_TOKEN` with `contents: read` for checkout, `issues: read` for linked tickets, and `pull-requests: write` for reading PR evidence and publishing reviews. If a GitHub App publishes reviews, give the workflow token `pull-requests: read` instead and pass it as `REVIEW_READ_TOKEN` in the review step:
+
+```yaml
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+# In the Review step:
+# env:
+#   GH_TOKEN: ${{ steps.app-token.outputs.token }}
+#   REVIEW_READ_TOKEN: ${{ github.token }}
+```
+
+Both tokens must reach the process running `gh`. A repository's workflow token can only read evidence in that repository.
+
 ## CI examples
 
 `examples/opencode-review-pr.yml` runs on non-draft, same-repository PRs, pins checkout to the head SHA, fetches full history, and cancels superseded runs per PR. Author restrictions are optional. It installs the skill and runs `opencode-ci` with the configured model.

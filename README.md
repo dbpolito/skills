@@ -50,7 +50,7 @@ npx skills add dbpolito/skills --skill review-pr -g -a opencode
 npx opencode-ci@latest run --auto --skill review-pr 'Review and publish findings for PR #123 in owner/repo'
 ```
 
-Requires `git`, authenticated `gh`, `jq`, the PR head checked out, and enough Git history to find its merge base. The publishing account needs permission to submit PR reviews.
+Requires `git`, authenticated `gh`, `jq`, the PR head checked out, and enough Git history to find its merge base. The publishing account needs permission to submit PR reviews. See [private evidence and CI permissions](docs/skills/review-pr.md#private-github-evidence) for linked issues and screenshots.
 
 ### Run in CI
 
@@ -77,6 +77,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
   pull-requests: write
 
 jobs:
