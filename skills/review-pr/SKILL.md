@@ -46,6 +46,20 @@ Before opening either diff, select and log `follow-up: <reviewed head>` or `full
 
 Ask for a fix in this PR only for a verified, material violation of a PR requirement or an existing supported contract that the PR introduced or worsened. A rare trigger can still qualify if the consequence is material. An improvement beyond that contract belongs in a follow-up, if worth mentioning; it is not an active finding. Exclude unsupported scenarios, style preferences, speculative breakage, and generic test requests. Convention violations need a concrete consequence.
 
+### Private GitHub evidence
+
+Fetch linked issues and screenshots on demand. For evidence reads, use `GH_TOKEN="${REVIEW_READ_TOKEN:-${GH_TOKEN:-}}" gh api ...`; keep the normal `GH_TOKEN` for publishing. Read a linked issue with `gh api "repos/$repo/issues/$issue" --jq .body`.
+
+If you need a private screenshot, fetch the PR's raw and rendered descriptions together. If the raw body changed since pinning, review the updated description and its evidence together:
+
+```sh
+snapshot=$(mktemp)
+GH_TOKEN="${REVIEW_READ_TOKEN:-${GH_TOKEN:-}}" gh api "repos/$repo/pulls/$pr" \
+  -H 'Accept: application/vnd.github.full+json' > "$snapshot"
+```
+
+Match the needed Markdown image in `.body` to the corresponding `<img src>` in `.body_html` by alt text and order. Use the signed `https://private-user-images.githubusercontent.com/…` URL, decoding HTML entities. Download only the images you need to temporary files with `curl --fail --silent --output "$image" "$url"` and open those files for comparison. The signed URL needs no GitHub auth header; keep it out of logs and reviews. Clean up the temporary files when done. For images attached to a linked issue, request `full+json` from the issue endpoint instead.
+
 ### Investigation efficiency
 
 - Batch independent calls and reuse evidence. Read focused ranges from pinned contents and `git show`; fetch external implementations once at the installed dependency version.
