@@ -6,7 +6,7 @@ Provide a repository and PR, or supply them through the CI environment. Requires
 
 Pin full base/head SHAs and confirm checkout HEAD matches the PR head. Conflicting targets, missing history, mismatched checkouts, closed/draft PRs, or changed revisions stop the review. A synthetic merge checkout must be corrected by the caller, not by the reviewer.
 
-Select and log the scope before opening either diff. On a first or explicitly fresh review, investigate the full merge-base-to-head diff independently before reading prior findings or discussion. On a follow-up, reuse a matching prior review with the same base and merge base, an ancestral reviewed head, and documented coverage. Review the delta and prior active findings. Expand only when the delta or new evidence puts a specific requirement or existing supported behavior in doubt. State the reason for a full pass in the review.
+Full reviews investigate independently before reading discussion. Follow-ups reuse previous coverage when history and evidence allow. If either the base SHA or merge base changes, compare both PR diffs and check merge resolutions and upstream interactions, even for files unchanged between heads. For migrations, challenge changed defaults and missed consumers before approval.
 
 Trace changed behavior to its observable effects and look for evidence disproving each candidate. Check sibling paths that share the failed assumption and can break the same contract; group them by root cause. Ask for changes only for material PR regressions or violated PR requirements. On follow-ups, distinguish defects introduced by the latest revision from previously missed defects.
 

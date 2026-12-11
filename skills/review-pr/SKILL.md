@@ -29,12 +29,11 @@ Fetch only PR metadata initially: title, body, author, URL, state, draft status,
 
 ## 2. Choose the review scope
 
-Before opening either diff, select and log `follow-up: <reviewed head>` or `full: <reason>`. Check for a baseline first unless the request explicitly asks for a fresh review. With a usable baseline, start with the follow-up scope; expand only for a specific coverage need found during investigation.
+Before reading patches, log the scope and reason. Unless explicitly asked for a fresh review, find the latest formal review matching the identity and markers in step 4. Use its revision marker, not GitHub's mutable `commit_id`. During baseline selection, filter results to revision and coverage metadata so prior findings and discussion stay hidden.
 
-- **First review or explicit fresh review:** Inspect the complete merge-base-to-head diff. Finish the investigation before reading prior findings, decisions, or discussion. Avoid loaders that bundle history; disclose unavoidable exposure.
-- **Follow-up:** Look for the latest usable formal review of this PR matching the reviewer identity and marker in step 4. Use its revision marker, not GitHub's `commit_id`, to identify the old base and head. A baseline is usable if the pinned base and merge base are unchanged, the reviewed head is available and is an ancestor of (or equal to) the pinned head, and the review identifies its coverage and gaps. A documented, bounded gap does not invalidate otherwise usable coverage.
-- **With a usable baseline:** Inspect the old-head-to-head diff. Recheck prior active findings and behavior affected by the delta; carry forward unchanged coverage, gaps, and explicit scope decisions. Reopen a gap or go beyond the delta only to answer a specific question about a PR requirement or existing supported behavior that the delta or new evidence puts in doubt. On a same-head rerun, limit new investigation to new evidence.
-- **Without a usable baseline:** Do the full review. Record why you could not reuse prior coverage (for example, changed base, rewritten history, or unclear coverage). History unavailable for selecting a baseline does not by itself mean code coverage is incomplete.
+- **Full:** First or fresh review, unavailable or rewritten history, ambiguous ancestry, or unclear previous coverage. Investigate merge-base to head independently before reading prior findings and discussion. If you already saw prior findings before switching to a full review, disclose that exposure and, when permitted, use a fresh reviewer without sharing those findings.
+- **Follow-up:** If the reviewed head, base and merge base are ancestors of their current counterparts and prior coverage is clear, review the head delta, recheck active findings and carry forward unaffected evidence, gaps and decisions. On identical revisions focus on new evidence.
+- **When either the base SHA or merge base changes**, compare the old and new PR diffs against their respective merge bases. Check upstream interactions and merge resolutions, including files unchanged between heads. Reopen affected contracts; fall back to full if you can't isolate the changes. Exclude upstream-only defects.
 
 ## 3. Investigate
 
@@ -42,7 +41,7 @@ Before opening either diff, select and log `follow-up: <reviewed head>` or `full
 2. Account for every file in the selected diff, including deletions, renames, binaries, generated files, and lockfiles. Read surrounding implementations and previous contents of deletions where relevant. Explain skipped mechanical changes. Inspect intermediate commits only to answer a specific behavioral question.
 3. Trace changed behavior from supported entry points to its observable effects. Include callers, shared state, and downstream consumers where the change can alter an existing contract. Stop tracing a branch once the evidence accounts for whether that contract still holds.
 4. Read tests for the changed behavior and the existing guarantees it can break. Target the failure paths suggested by the change rather than surveying adjacent features.
-5. For each candidate, establish a supported entry point, concrete trigger, and meaningful consequence. Compare against the merge base to prove the PR introduced or worsened it. On follow-ups, compare against the reviewed head too: label newly reported defects **introduced by this revision** or **previously missed**. Search for protections, documented intent, dependency behavior, and tests that disprove the claim.
+5. For each candidate, establish a supported entry point, concrete trigger, and meaningful consequence. Prove configuration-dependent claims with supported settings, documentation or reachable data, not merely a library option. Compare against the merge base to prove the PR introduced or worsened it. Search for protections, documented intent, dependency behavior, and tests that disprove the claim.
 
 Ask for a fix in this PR only for a verified, material violation of a PR requirement or an existing supported contract that the PR introduced or worsened. A rare trigger can still qualify if the consequence is material. An improvement beyond that contract belongs in a follow-up, if worth mentioning; it is not an active finding. Exclude unsupported scenarios, style preferences, speculative breakage, and generic test requests. Convention violations need a concrete consequence.
 
@@ -64,8 +63,9 @@ Match the needed Markdown image in `.body` to the corresponding `<img src>` in `
 
 - Batch independent calls and reuse evidence. Read focused ranges from pinned contents and `git show`; fetch external implementations once at the installed dependency version.
 - Track the reviewed behaviors, decisive evidence, and gaps. File reads, test counts, or direct helper assertions alone do not establish end-to-end behavior.
-- Review cohesive changes directly. Delegate independent areas of large changes when useful and permitted. Give children separate ownership, pinned SHAs, the selected scope, and the same read-only rules. Children return findings and gaps without publishing or further delegation. Verify their claims and cross-area interactions.
-- Before finishing, check sibling paths that rely on the same failed assumption and can break the same existing contract. Group verified cases with the same root cause in one finding.
+- Review cohesive changes directly. When permitted, delegate independent behaviors with pinned revisions and read-only scope. Children return evidence, findings and gaps without publishing or further delegation. Verify claims and cross-area interactions.
+- When a shared assumption breaks, enumerate consumers including unchanged files. Check each distinct implementation and lifecycle, group confirmed cases by root cause, and record unverified patterns.
+- For migrations, compare actual usage against changed upstream defaults. Before approving, challenge the first pass for missed consumers, legacy data, repeated actions, asynchronous handoffs and weakened assertions. Use a fresh reviewer when permitted.
 - Finish when every behavior in scope is assessed and each candidate is supported, disproved, or recorded as a specific gap.
 
 ## 4. Reconcile previous reviews
@@ -76,7 +76,7 @@ On a first pass, record the independent findings and gaps before reading history
 - Identify earlier publications by `REVIEW_LOGIN` and `<!-- review-pr -->`. Resolve user logins with `gh api user`; use the supplied bot login for GitHub Apps. Match the explicit base/head marker below; GitHub's review `commit_id` can change.
 - Deduplicate by root cause. Link existing findings and retain verified unresolved defects in the assessment. Distinguish independent discoveries from findings learned through history.
 - Classify concerns as fixed, rejected, accepted/deferred, or unresolved. Thread resolution alone proves none of these. Verify technical claims and link explicit author decisions accepting a risk or narrowing scope.
-- For each fix, compare affected revisions and verify the reported behavior and any siblings affected by the same failed assumption. Distinguish incomplete fixes and fix regressions from previously missed defects on unchanged code.
+- Even after a full restart, compare findings with the last reviewed revision when available. Distinguish new regressions, incomplete fixes, regressions caused by fixes, and previously missed defects. Verify affected siblings.
 - Reopen settled concerns only with new evidence or a distinct failure mode. Explain changed conclusions on unchanged code. Keep the assessment stable when findings are unchanged.
 
 Revisit only evidence needed to resolve disagreements.
