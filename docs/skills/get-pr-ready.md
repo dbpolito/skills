@@ -20,7 +20,9 @@ Wait in the foreground. If a watch times out or disconnects, refresh its status 
 
 The PR is ready only when its head includes the freshly fetched base tip, required checks pass, required reviews are approved, and no actionable feedback or required acceptance gap remains. Report human or external blockers rather than pushing or triggering a review just to get a different verdict. Disclose advisory gaps separately.
 
-Disagreements need evidence in the original thread. Accepted or deferred risks require an explicit user decision. Leave resolution to reviewers unless requested; never resolve an unfixed concern, self-approve, dismiss reviews, or merge the PR.
+Disagreements need evidence in the original thread. Accepted or deferred risks require an explicit user decision. Leave resolution to reviewers unless requested; never resolve an unfixed concern, self-approve, or dismiss reviews.
+
+Merge only on explicit request after verifying readiness. Match the verified head, recheck if it moves, and report queued merges as queued. Never bypass protections or defer checks to auto-merge.
 
 ## Evidence
 

@@ -1,16 +1,21 @@
 ---
 name: create-pr
-description: Prepare a branch and create a pull request with a concise title and body. Use when asked to open a PR.
+description: Open a GitHub PR or draft its title and body.
 ---
 
 # Create PR
 
-- Resolve and fetch the base; ensure the branch is up to date with it before opening the PR, merging it if needed. Create a feature branch if needed, commit task-related changes, and push without asking for confirmation. Leave unrelated changes untouched; stop if there is no diff against the base.
-- Read the commits, relevant diff, and any PR template; describe the net changes between the base and HEAD, not intermediate steps.
-- Write a specific, short title and a compact body explaining the purpose and reviewer-relevant changes. Prefer bullets, small code snippets, or Mermaid diagrams over long prose. Don't list files or implementation trivia.
-- For visual changes, include a before/after table with images or video links when available. For benchmarks, include baseline and candidate results in a table; don't invent measurements or media.
-- Attach relevant local images or videos with `gh pr create/edit --attach PATH` (repeat for multiple files). Reference local paths in the body, e.g. `![Updated UI](./screenshot.png)`, for inline placement.
-- Link a related ticket when provided or clearly identifiable from the branch or commits; don't guess or create one. Mention risks, migrations, or unusual validation only when relevant. Don't add a routine test report, generic checklist, or unverified claims just to fill space.
-- Check for an existing PR before creating one. Push the branch if needed, create the PR against the resolved base, and apply requested labels. Don't create tickets. For copy-only requests, return the title and ready-to-paste body without changing Git state or publishing.
-- After publishing media, read back the PR body. Confirm each intended attachment appears and no local media references remain. Check access using the intended review context if available; a successful fetch as the author does not prove reviewer access.
-- Return the PR URL and title. Report any missing uploads or unverified reviewer access.
+**Copy only:** Use the writing guidelines below and return ready-to-paste text. Leave Git and GitHub unchanged.
+
+## Publish
+
+1. Resolve and fetch the base. Check for an open PR for this head and base. If one exists, return its URL and title. For an explicit update, apply only the requested changes to that PR with `gh pr edit` instead of creating another.
+2. Create a feature branch if needed. Commit only task changes, preserve unrelated work, and merge the base if behind. Stop if the resulting diff is empty.
+3. Write the PR, push the branch, and run `gh pr create` against the resolved base with requested labels. No extra confirmation needed.
+4. Return the URL and title. For attachments, read back the body even after partial upload failure. Check each upload, leftover local paths, and access as the intended reviewer when possible. Report missing media or unverified access.
+
+## Write
+
+Read the template, commits, and net base-to-HEAD diff. Follow the template. Give the outcome a short, specific title. Explain purpose and reviewer-relevant changes with concise bullets, snippets, or Mermaid where useful. Skip commit chronology, file lists, routine test reports, and filler.
+
+Link only supplied or clearly identifiable tickets; never create one. Mention relevant risks, migrations, and unusual validation. Use tables for available before/after media or baseline/candidate measurements. When publishing, repeat `--attach PATH` per local image or video and reference it inline, e.g. `![After](./after.png)`.

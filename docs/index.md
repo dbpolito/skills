@@ -17,7 +17,7 @@ Select one skill with `--skill <name>`. Add `-g -a opencode` for a global OpenCo
 | Skill | Purpose |
 | --- | --- |
 | [Review PR](skills/review-pr.md) | Investigate pinned changes and publish a formal GitHub review. |
-| [Get PR ready](skills/get-pr-ready.md) | Fix checks and feedback without merging the PR. |
+| [Get PR ready](skills/get-pr-ready.md) | Fix checks and feedback. Merge only on explicit request. |
 | [Create PR](skills/create-pr.md) | Prepare and publish a PR, or draft its text only. |
 | [Worktree](skills/worktree.md) | Create an isolated checkout and move the current session. |
 | [Rift](skills/rift.md) | Legacy Rift-specific workspace creation. |
@@ -26,7 +26,7 @@ Select one skill with `--skill <name>`. Add `-g -a opencode` for a global OpenCo
 
 ## Evidence and coverage
 
-This baseline describes static observations from `skills/*/SKILL.md`, `skills/doc-driven/setup.md`, `README.md`, and the two workflow files under `examples/`. It covers all seven skill manifests and the review automation examples. Manifests prescribe agent behavior; reading them does not establish that an agent follows them at runtime.
+This baseline covers all seven skill manifests and their references under `skills/`, `README.md`, and the two workflow files under `examples/`. Manifests prescribe agent behavior; reading them does not establish that an agent follows them at runtime.
 
 Skill-specific uncertainties are recorded on their owning pages. There is no shared permission policy here: review, publication, cleanup, and workspace creation have different action boundaries.
 

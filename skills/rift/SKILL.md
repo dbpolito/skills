@@ -1,12 +1,12 @@
 ---
 name: rift
-description: Create and switch to a Rift workspace when the user explicitly requests Rift.
+description: Create and enter a workspace only when explicitly asked for Rift.
 ---
 
 # Rift
 
-1. Create one worktree with `rift.create`. Use a short task-based name when a useful name is apparent.
-2. After creation succeeds, call `opencode.session_move` with the returned directory in a separate tool call.
-3. Continue the original task from the moved session.
+1. Call `rift.create` once with a short task name if apparent. Relay any setup warning.
+2. In a separate call, move the current session to the returned directory with `opencode.session.move` (`opencode.session_move` on older clients).
+3. Resume the task there.
 
-If creation succeeds but the move fails, report the existing workspace path and blocker. Retry only the move to that path, not creation. Report unavailable Rift tools as a blocker rather than substituting a manual Git worktree.
+Report unavailable tools instead of substituting Git. If the move fails, report the path and blocker. Retry only the move.

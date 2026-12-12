@@ -68,4 +68,4 @@ The example supports saved OAuth credentials or an API key after adapting the co
 
 ## Evidence
 
-Static observations: `skills/review-pr/SKILL.md`, both `examples/*.yml` files, and `README.md`. Review investigation, grading stability, GitHub permissions, publication retries, and credential refresh were not exercised.
+Static observations: `skills/review-pr/SKILL.md`, its `evidence.md` and `failure.md` references, both `examples/*.yml` files, and `README.md`. Review investigation, grading stability, GitHub permissions, publication retries, and credential refresh were not exercised.
