@@ -4,7 +4,7 @@ The README marks this skill archived and recommends [worktree](worktree.md). Its
 
 ## Behavior
 
-When Rift is explicitly requested, create one worktree with `rift.create`, using a short task-based name when apparent. After successful creation, move the session to the returned directory with `opencode.session_move` in a separate call and continue the original task.
+When Rift is explicitly requested, create one workspace with `rift.create`, using a short task-based name when apparent. Relay setup warnings. After successful creation, move the session to the returned directory with `opencode.session.move` in a separate call and continue the original task.
 
 If the session move fails, report the existing workspace path and blocker. Retry only the move to that path. If Rift tools are unavailable, report a blocker rather than substituting a manual Git worktree.
 

@@ -12,6 +12,8 @@ Product documentation starts at [Overview](docs/index.md). Browse it locally wit
 
 | Skill | Purpose |
 | --- | --- |
+| [review](#review) | Assess changes and return findings without editing or publishing. |
+| [review-loop](#review-loop) | Review and fix a local branch before opening a PR. |
 | [review-pr](#review-pr) | Investigate a PR and publish evidence-backed review findings. |
 | [get-pr-ready](#get-pr-ready) | Fix CI failures and work through review feedback. |
 | [create-pr](#create-pr) | Create a PR with a concise title and body from the final branch changes. |
@@ -37,6 +39,30 @@ Edit product docs directly to describe the desired behavior, then review the doc
 
 Source: [`skills/doc-driven/SKILL.md`](skills/doc-driven/SKILL.md).
 
+## review
+
+Ask **“review this branch against main”** for a read-only assessment. With no target, the reviewer checks uncommitted work. You can also supply a commit or PR.
+
+```sh
+npx skills add dbpolito/skills --skill review
+```
+
+Both `review-loop` and `review-pr` load this skill for investigation and grading. **If upgrading an existing workflow, add `review` to its install command.** Keep invoking the workflow by its own name.
+
+Source: [`skills/review/SKILL.md`](skills/review/SKILL.md).
+
+## review-loop
+
+```sh
+npx skills add dbpolito/skills --skill review review-loop
+```
+
+Ask **“review and fix this branch against main before opening a PR.”** A read-only subagent reviews the proposed PR, including local changes. The parent verifies findings, fixes confirmed bugs, and runs relevant checks. The reviewer then checks the fixes and affected behavior.
+
+The loop stops on a complete five-star review, a blocker, stalled progress, or five reviews by default. Changes made after the final review are reported as pending review. To publish after a pass, explicitly ask to create the PR.
+
+Source: [`skills/review-loop/SKILL.md`](skills/review-loop/SKILL.md).
+
 ## review-pr
 
 Review an existing pull request independently, then reconcile previous feedback and publish one formal GitHub review. It traces changed behavior through callers, state, and dependencies, checks potential defects against counterevidence, and reports concrete failures with concise inline comments.
@@ -46,7 +72,7 @@ It keeps tracked files and pinned revisions unchanged and reads test code withou
 ### Install and run
 
 ```sh
-npx skills add dbpolito/skills --skill review-pr -g -a opencode
+npx skills add dbpolito/skills --skill review review-pr -g -a opencode
 npx opencode-ci@latest run --auto --skill review-pr 'Review and publish findings for PR #123 in owner/repo'
 ```
 
@@ -109,8 +135,8 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install review skill
-        run: npx --yes skills add dbpolito/skills --skill review-pr -g -a opencode -y
+      - name: Install review skills
+        run: npx --yes skills add dbpolito/skills --skill review review-pr -g -a opencode -y
 
       # Auth: keep this step and the save step below.
       # API key: remove both auth steps.
@@ -201,7 +227,7 @@ Source: [`skills/review-pr/SKILL.md`](skills/review-pr/SKILL.md).
 
 Keep working on an existing pull request until its branch includes the latest base, required CI checks pass, required reviews are approved, and no actionable feedback remains.
 
-The skill uses `gh` to inspect CI and review feedback, including inline threads. It fetches and merges the latest base when the PR branch is behind, even without conflicts. It verifies feedback, fixes CI failures and valid review issues, tests, commits, and pushes, then replies in the addressed inline threads with commit links and validation results. It rechecks the latest base/head, addresses available issues before waiting for checks, and reports blockers requiring human input or an external fix. It leaves thread resolution to reviewers unless requested, and never approves its own PR, dismisses reviews, or merges the PR.
+The skill uses `gh` to inspect CI and review threads. It merges the latest base when behind, verifies feedback, tests and pushes fixes, then replies with commit links and validation results. It rechecks the base and head, handles actionable issues before waiting, and reports blockers. It never self-approves or dismisses reviews. Resolving fixed threads and merging a ready PR each require an explicit request.
 
 ### Install
 
@@ -253,7 +279,7 @@ npx skills add dbpolito/skills --skill worktree -g -a opencode
 
 ### Use
 
-Ask your agent to **“work in a new worktree.”** Requires OpenCode's built-in `opencode.worktree_create` and `opencode.session_move` tools.
+Ask your agent to **“work in a new worktree.”** Requires OpenCode's `opencode.worktree_create` and session move tools.
 
 Source: [`skills/worktree/SKILL.md`](skills/worktree/SKILL.md).
 

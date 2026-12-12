@@ -1,6 +1,6 @@
 # Worktree
 
-Ask to work in a new worktree or isolated checkout. For explicit requests to use Rift, see [Rift](rift.md). Requires OpenCode's `opencode.worktree_create` and `opencode.session_move` tools.
+Ask to work in a new worktree or isolated checkout. For explicit requests to use Rift, see [Rift](rift.md). Requires OpenCode's `opencode.worktree_create` and `opencode.session.move` tools.
 
 ## Behavior
 

@@ -38,8 +38,8 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install review skill
-        run: npx --yes skills add dbpolito/skills --skill review-pr -g -a opencode -y
+      - name: Install review skills
+        run: npx --yes skills add dbpolito/skills --skill review review-pr -g -a opencode -y
 
       # Auth: keep this step and the save step below.
       # API key: remove both auth steps.
