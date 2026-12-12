@@ -12,12 +12,12 @@ Use the supplied PR or the current branch's PR. Confirm repository and head bran
 1. Fetch the latest base from the base repository. If its tip isn't an ancestor of the PR head, merge it and resolve conflicts even if GitHub reports no conflicts.
 2. Inspect failed checks, reviews, and inline threads, including outdated threads and replies. Paginate every collection, including comments within threads. Verify feedback against current code.
 3. Group by root cause. Fix only CI blockers, unmet PR requirements, and material regressions introduced or worsened by the PR. Include siblings only for the same cause and broken contract. Explain options and get approval before expanding into redesigns, new contracts, or product tradeoffs.
-4. Test at the affected entry point or enforcement boundary. Review the diff, commit cohesive fixes, and push any branch updates. Reply as below, including for fixes already on the PR.
+4. Test at the affected entry point or enforcement boundary. Review the diff and commit cohesive fixes. Before each push, compare outgoing commits against the latest remote PR head. Push only the base update and in-scope fixes. If unrelated local work would be included, stop and report the blocker. Follow the reply rules below.
 5. Refresh base, head, checks, and feedback even without a push. Handle actionable issues before waiting. After waiting, fetch the base again and recheck head, results, and feedback. Repeat for changed revisions or concrete fixes. Never push or retrigger a review just to change its verdict.
 
 ## Replies
 
-Reply in each original inline thread lacking an adequate response, even after approval. Thread status alone proves neither a defect nor a fix.
+Reply in the original inline thread only for verified fixes (including those already on the PR), substantive disagreements, or needed clarification. Skip adequate existing replies. Include outdated threads even after approval. Thread status alone proves neither a defect nor a fix.
 
 - **Fixed:** Verify the push, link the commit, and summarize the change and actual validation.
 - **Disputed:** Cite code evidence or ask for clarification there. Accept or defer risks only with a linked, explicit user decision.
