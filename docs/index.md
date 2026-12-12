@@ -10,12 +10,14 @@ Install the collection with the [skills CLI](https://skills.sh/):
 npx skills add dbpolito/skills
 ```
 
-Select one skill with `--skill <name>`. Add `-g -a opencode` for a global OpenCode installation. Each page below describes when to invoke that skill and what changes or external actions its manifest permits.
+Select skills with `--skill <name>`. Include `review` when installing either review workflow, e.g. `--skill review review-loop`. Add `-g -a opencode` for a global OpenCode installation.
 
 ## Areas
 
 | Skill | Purpose |
 | --- | --- |
+| [Review](skills/review.md) | Investigate changes and grade findings without editing or publishing. |
+| [Review loop](skills/review-loop.md) | Review and fix a local branch before opening a PR. |
 | [Review PR](skills/review-pr.md) | Investigate pinned changes and publish a formal GitHub review. |
 | [Get PR ready](skills/get-pr-ready.md) | Fix checks and feedback. Merge only on explicit request. |
 | [Create PR](skills/create-pr.md) | Prepare and publish a PR, or draft its text only. |
@@ -26,7 +28,7 @@ Select one skill with `--skill <name>`. Add `-g -a opencode` for a global OpenCo
 
 ## Evidence and coverage
 
-This baseline covers all seven skill manifests and their references under `skills/`, `README.md`, and the two workflow files under `examples/`. Manifests prescribe agent behavior; reading them does not establish that an agent follows them at runtime.
+This baseline covers the skill manifests and their references under `skills/`, `README.md`, and the two workflow files under `examples/`. Manifests prescribe agent behavior; reading them does not establish that an agent follows them at runtime.
 
 Skill-specific uncertainties are recorded on their owning pages. There is no shared permission policy here: review, publication, cleanup, and workspace creation have different action boundaries.
 

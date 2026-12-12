@@ -1,6 +1,6 @@
 # Review PR
 
-Provide a repository and PR, or supply them through the CI environment. Requires `git`, authenticated `gh`, `jq`, the PR head checked out, and enough history for its merge base. The manifest disables OpenCode autoinvocation.
+Install with `--skill review review-pr`. Provide a repository and PR, or supply them through the CI environment. Requires `git`, authenticated `gh`, `jq`, the PR head checked out, and enough history for its merge base. The manifest disables OpenCode autoinvocation.
 
 ## Investigation
 
@@ -8,7 +8,7 @@ Pin full base/head SHAs and confirm checkout HEAD matches the PR head. Conflicti
 
 Select and log the scope before opening either diff. On a first or explicitly fresh review, investigate the full merge-base-to-head diff independently before reading prior findings or discussion. On a follow-up, reuse a matching prior review with the same base and merge base, an ancestral reviewed head, and documented coverage. Review the delta and prior active findings. Expand only when the delta or new evidence puts a specific requirement or existing supported behavior in doubt. State the reason for a full pass in the review.
 
-Trace changed behavior to its observable effects and look for evidence disproving each candidate. Check sibling paths that share the failed assumption and can break the same contract; group them by root cause. Ask for changes only for material PR regressions or violated PR requirements. On follow-ups, distinguish defects introduced by the latest revision from previously missed defects.
+Load [Review](review.md) for the selected investigation. If unavailable, use the automation failure procedure.
 
 Then reconcile previous reviews and all paginated discussion. Deduplicate root causes, verify fixes across affected paths, retain unresolved findings, and disclose accepted/deferred risks with explicit author decisions. Thread status or prior approval alone proves neither a fix nor correctness.
 
@@ -20,21 +20,7 @@ Publish one formal review, or a failure comment when publication fails. Do not m
 
 ## Findings and outcome
 
-New findings have severity, trigger, impact, and the behavior that needs to hold, anchored to a small valid diff range where possible. Suggest a local fix when clear; leave larger implementation choices open. Improvements beyond the existing contract are advisory follow-ups, not inline findings or grading inputs. Critical covers security exposure, data loss, broken deployment, or severe customer impact; high covers normal-use regressions or broken supported contracts; medium covers meaningful edge-case defects.
-
-A gap produces **Review incomplete** and blocks approval only if it prevents assessing a material behavior or explicit acceptance criterion. Name the blocked assessment. If code coverage is complete but a separate criterion is blocked (for example, required visual parity), report the code grade separately. Advisory limits alone do not make the review incomplete.
-
-Grade completed code coverage from active new/unresolved findings:
-
-| Active findings | Grade |
-| --- | --- |
-| None | ★★★★★ |
-| Medium only | ★★★★☆ |
-| One high | ★★★☆☆ |
-| Multiple high | ★★☆☆☆ |
-| Any critical | ★☆☆☆☆ |
-
-Accepted/deferred risks remain disclosed without lowering the grade. Five stars is a code-review assessment, not proof of tests or CI success.
+Apply the [shared grading and completeness rules](review.md#verdict) after reconciling history. Anchor new findings to a small valid diff range where possible. Put off-diff findings and advisory suggestions in the body.
 
 The body includes coverage/reasoning, the baseline link on follow-ups, full pinned revisions, revision markers, execution metadata when supplied, and the full model reference including variant, or `unknown`. Publish `APPROVE` only for complete five-star reviews; otherwise `COMMENT`. Explicit self-approval rejection permits retrying as `COMMENT`.
 
@@ -68,4 +54,4 @@ The example supports saved OAuth credentials or an API key after adapting the co
 
 ## Evidence
 
-Static observations: `skills/review-pr/SKILL.md`, its `evidence.md` and `failure.md` references, both `examples/*.yml` files, and `README.md`. Review investigation, grading stability, GitHub permissions, publication retries, and credential refresh were not exercised.
+Static observations: `skills/review/SKILL.md`, `skills/review-pr/SKILL.md`, its `evidence.md` and `failure.md` references, both `examples/*.yml` files, and `README.md`. Review investigation, grading stability, GitHub permissions, publication retries, and credential refresh were not exercised.

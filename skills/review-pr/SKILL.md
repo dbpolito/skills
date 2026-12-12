@@ -25,16 +25,14 @@ Unless explicitly asked for a fresh review, find the latest usable formal review
 
 Log one choice:
 
-- **`follow-up: <reviewed head>`** if base and merge base match, the old head exists and is an ancestor of or equal to head, and coverage and gaps are identifiable. Bounded gaps are reusable. Inspect old head to head, recheck active findings and affected behavior, and carry forward unchanged coverage, gaps, and scope decisions. Expand only when the delta or new evidence calls a specific requirement or supported behavior into question. Same head: investigate only new evidence.
-- **`full: <reason>`** for explicit fresh reviews or no usable baseline. Inspect merge base to head. Record independent findings and gaps before reading earlier findings, decisions, or discussion. Missing history for baseline selection alone doesn't make code coverage incomplete.
+- **`follow-up: <reviewed head>`** if base and merge base match, the old head exists and is an ancestor of or equal to head, and coverage and gaps are identifiable. Bounded gaps are reusable. Use old head to head as the delta.
+- **`full: <reason>`** for explicit fresh reviews or no usable baseline. Inspect merge base to head. Missing history for baseline selection alone doesn't make code coverage incomplete.
 
 ## 3. Investigate
 
-1. Read the description, supplied focus, linked requirements, and necessary attachments. For linked issues or private screenshots, follow [GitHub evidence](evidence.md). Reuse known attachment gaps unless reference, access, or scope changed.
-2. Account for every selected file, including deletions, renames, binaries, generated files, and lockfiles. Explain mechanical skips. Read surrounding code and relevant deleted contents. Inspect intermediate commits only for specific behavioral questions.
-3. Trace supported entry points through callers, shared state, and consumers to observable effects. Read tests for affected guarantees and failure paths. Stop each trace when the contract is accounted for; helper assertions alone don't prove end-to-end behavior.
-4. Require a concrete trigger and material violation of a PR requirement or existing supported contract, even for rare cases. Compare with the merge base to prove introduction or worsening. Try to disprove each claim using protections, intent, tests, and dependency behavior. On follow-ups compare with the old head too: label new reports **introduced by this revision** or **previously missed**.
-5. Check siblings sharing the failed assumption and contract. Group by root cause. Finish when every scoped behavior is assessed and each candidate verified, disproved, or recorded as a specific gap.
+Load the `review` skill in this session. If unavailable, stop and follow [failure handling](failure.md). Use its investigation rules with the selected mode, pinned merge base as the original comparison point, and pinned head as the candidate. Keep the execution permissions from this workflow. Return here for reconciliation before grading.
+
+Read the description, supplied focus, linked requirements, and necessary attachments. For linked issues or private screenshots, follow [GitHub evidence](evidence.md). Reuse known attachment gaps unless reference, access, or scope changed.
 
 Batch independent reads, reuse focused pinned ranges and `git show`, and fetch external sources once at the installed version. Review cohesive changes directly. If useful and permitted, delegate independent areas with distinct ownership, pinned SHAs, scope, and identical read-only rules. Children return findings and gaps without publishing or delegating. Verify claims and cross-area interactions.
 
@@ -48,19 +46,7 @@ Read prior reviews, inline comments, replies, discussion, and thread status. Pag
 
 ## 5. Compose
 
-Write one concise comment per new root cause: severity-prefixed title, trigger, impact, and required behavior. Suggest a clear local fix; leave larger choices open. Exclude style preferences, unsupported scenarios, speculation, and generic test requests. Label worthwhile improvements beyond the contract advisory; omit them from inline comments and grading.
-
-Grade completed code coverage by the worst active (new or unresolved) findings:
-
-| Findings | Grade |
-| --- | --- |
-| Any critical: security exposure, data loss, broken deployment, severe customer impact | ★☆☆☆☆ |
-| Multiple high: normal-use regression or broken supported contract | ★★☆☆☆ |
-| One high | ★★★☆☆ |
-| Medium only: meaningful edge-case defects | ★★★★☆ |
-| None | ★★★★★ |
-
-Use **Review incomplete** only when missing evidence blocks assessment of material behavior or an explicit acceptance criterion. Explain what's unverified and why. If code coverage is incomplete, report verified findings without a grade. If only a separate criterion is blocked, give the code grade separately. Routine unrun tests in static review are advisory.
+Apply `review`'s findings, grading, and completeness rules to the reconciled assessment. Write inline comments only for new findings. Keep advisory suggestions in the body.
 
 Start with `<!-- review-pr -->`, grade or incomplete state, and a brief assessment. Include body-only findings and links to unresolved findings and explicit accepted/deferred decisions, even at five stars. Accepted risks don't lower the grade.
 
