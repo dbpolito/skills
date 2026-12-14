@@ -21,6 +21,7 @@ Select skills with `--skill <name>`. Include `review` when installing either rev
 | [Review PR](skills/review-pr.md) | Investigate pinned changes and publish a formal GitHub review. |
 | [Get PR ready](skills/get-pr-ready.md) | Fix checks and feedback. Merge only on explicit request. |
 | [Create PR](skills/create-pr.md) | Prepare and publish a PR, or draft its text only. |
+| [Ship](skills/ship.md) | Handle the ticket, open a PR and merge when ready. |
 | [Worktree](skills/worktree.md) | Create an isolated checkout and move the current session. |
 | [Rift](skills/rift.md) | Legacy Rift-specific workspace creation. |
 | [Remove slop](skills/rmslop.md) | Clean up code introduced by a branch. |

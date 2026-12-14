@@ -17,6 +17,7 @@ Product documentation starts at [Overview](docs/index.md). See [Browse locally](
 | [review-pr](#review-pr) | Investigate a PR and publish evidence-backed review findings. |
 | [get-pr-ready](#get-pr-ready) | Fix CI failures and work through review feedback. |
 | [create-pr](#create-pr) | Create a PR with a concise title and body from the final branch changes. |
+| [ship](#ship) | Handle the ticket, open a PR and merge when ready. |
 | [worktree](#worktree) | Create a worktree and move the current OpenCode session into it. |
 | [rift](#rift) | Archived; use [worktree](#worktree) instead. |
 | [rmslop](#rmslop) | Remove AI-generated code slop from uncommitted changes or a branch diff. |
@@ -262,6 +263,18 @@ npx skills add dbpolito/skills --skill create-pr
 Ask your agent to **“create a PR”** and optionally provide the target base branch.
 
 Source: [`skills/create-pr/SKILL.md`](skills/create-pr/SKILL.md).
+
+## ship
+
+Ask **“ship”** or **“open a PR and merge when ready.”** The skill reuses the session's ticket or creates one only when the repository requires it. It opens or resumes the PR, works through CI and review feedback, then merges when ready.
+
+Install all three skills together:
+
+```sh
+npx skills add dbpolito/skills --skill ship create-pr get-pr-ready
+```
+
+Source: [`skills/ship/SKILL.md`](skills/ship/SKILL.md).
 
 ## worktree
 
