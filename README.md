@@ -228,7 +228,7 @@ Source: [`skills/review-pr/SKILL.md`](skills/review-pr/SKILL.md).
 
 ## get-pr-ready
 
-Prepare an existing pull request for merge by updating its base, checking required CI and approvals, and fixing blocking feedback. Non-blocking findings are reported separately. If more work remains after three push/review rounds or two unsuccessful fixes for the same contract, the agent pauses for your decision.
+Prepare an existing pull request for merge by updating its base, checking required CI and approvals, and fixing blocking feedback. Non-blocking findings are reported separately. The agent continues until ready unless two attempts to fix the same contract fail or it reaches a limit you set.
 
 The skill uses `gh` to inspect CI and review threads. It merges the latest base when behind, verifies feedback, tests and pushes fixes, then replies with commit links and validation results. It rechecks the base and head, handles actionable issues before waiting, and reports blockers. It never self-approves or dismisses reviews. Resolving fixed threads and merging a ready PR each require an explicit request.
 

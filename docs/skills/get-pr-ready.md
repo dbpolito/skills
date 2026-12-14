@@ -22,7 +22,9 @@ Wait in the foreground. If a watch times out or disconnects, refresh its status 
 
 The PR is ready only when its head includes the freshly fetched base tip, required checks pass, required reviews are approved, and no blocking feedback or required acceptance gap remains. Report human or external blockers rather than pushing or triggering a review just to get a different verdict. Disclose advisory gaps separately.
 
-Pause for a decision if work remains after three push/review rounds by default or two unsuccessful fixes for the same contract. Count base-update pushes, exclude same-head retries and retain the count across resumed work. Report progress, blockers, findings and validation before asking how to proceed.
+Continue until ready unless two attempts to fix the same contract fail or you reach an explicit user limit. If work remains at that point, report progress, blockers, findings and validation before asking how to proceed.
+
+If you set a round limit, each fix or base-update push and its checks and review count as one round. Same-head retries are excluded. The count carries across base changes and resumed work.
 
 Disagreements need evidence in the original thread. Accepted or deferred risks require an explicit user decision. Leave resolution to reviewers unless requested; never resolve an unfixed concern, self-approve, or dismiss reviews.
 
