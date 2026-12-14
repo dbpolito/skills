@@ -26,10 +26,10 @@ Unless explicitly asked for a fresh review, find the latest usable formal review
 Verify the old pins and compute both merge bases. Reuse identifiable coverage and bounded gaps when the reviewed head is an ancestor of or equal to head and the base history is compatible. Older reviews without structured state qualify from their coverage text. Log one choice:
 
 - **`follow-up: <reviewed head>`** for unchanged base and merge base. Inspect old head to head.
-- **`base-update: <reviewed head>`** when the base advanced and the old merge base is ancestral to or equal to the current one. Use the follow-up rules with the comparison below.
+- **`base-update: <reviewed head>`** when either the base or merge base advances and each old revision is an ancestor of or equal to its current counterpart. This includes merging an already-reviewed base tip into a behind branch. Use the follow-up rules with the comparison below.
 - **`full: <reason>`** for an explicit fresh review or no reliable comparison (first review, missing history, rewritten ancestry or unidentifiable coverage). Inspect merge base to head. Missing baseline history alone doesn't make code coverage incomplete.
 
-For a base update, compare old and new PR diffs (each merge base to its head), the head-to-head delta and the base-to-base delta. Separate upstream changes actually incorporated from those still pending. Inspect PR edits, removals, merge adaptations and conflict resolutions against both parents, including resolutions that silently dropped PR behavior. Trace interactions with upstream changes through shared dependencies, configuration and callers, even across different paths. Reuse unaffected coverage. Expand to a full pass only if the affected scope cannot be bounded; log why. Don't attribute upstream-only defects to the PR.
+For a base update, compare old and new PR diffs (each merge base to its head), the head-to-head delta and the base-to-base delta (possibly empty). Compare the two merge bases to identify newly incorporated upstream changes, distinct from those still pending. Inspect PR edits, removals, merge adaptations and conflict resolutions against both parents, including resolutions that silently dropped PR behavior. Trace interactions with upstream changes through shared dependencies, configuration and callers, even across different paths. Reuse unaffected coverage. Expand to a full pass only if the affected scope cannot be bounded; log why. Don't attribute upstream-only defects to the PR.
 
 ## 3. Investigate
 

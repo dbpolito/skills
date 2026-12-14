@@ -8,7 +8,7 @@ Pin full base/head SHAs and confirm checkout HEAD matches the PR head. Conflicti
 
 Select and log the scope before opening a diff. Review in full on a first or explicitly fresh review, or when no reliable comparison exists. Otherwise reuse documented coverage from an ancestral or identical reviewed head, even if approval was dismissed. Review the delta, active findings and affected behavior.
 
-When the base advances compatibly, compare both PR diffs and the changes between heads and between bases. Inspect merge resolutions, dropped behavior and cross-file interactions. Broaden only where coverage is invalidated. Explicit test requirements still apply independently of investigation scope.
+When the base or merge base advances compatibly, compare both PR diffs and the changes between heads, bases and merge bases. A branch catching up to an unchanged base tip still qualifies. Inspect merge resolutions, dropped behavior and cross-file interactions. Broaden only where coverage is invalidated. Explicit test requirements still apply independently of investigation scope.
 
 Load [Review](review.md) for the selected investigation. If unavailable, use the automation failure procedure.
 
