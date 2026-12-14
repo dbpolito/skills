@@ -34,10 +34,10 @@ Skill-specific uncertainties are recorded on their owning pages. There is no sha
 
 ## Browse locally
 
-From the repository root:
+Review the viewer configuration first. Run the following from the repository root only with a trusted `docmd` on PATH, all enabled plugins and runtime dependencies installed locally, and automatic installs disabled or blocked. Otherwise, read the Markdown directly.
 
 ```sh
-(cd docs && npx @docmd/core dev)
+(cd docs && docmd dev)
 ```
 
 The docmd viewer is configured for visible skill navigation, Search, and Mermaid support, with the AI Assistant disabled. Generated output and runtime dependencies stay inside `docs/` and are ignored by Git and excluded from source scanning.

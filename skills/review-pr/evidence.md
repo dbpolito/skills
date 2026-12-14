@@ -1,19 +1,15 @@
 # GitHub evidence
 
-Scope the read token to evidence requests. Keep the normal `GH_TOKEN` for publication.
+Use the verified `repos/OWNER/REPO/issues/NUMBER` or `repos/OWNER/REPO/pulls/NUMBER` endpoint. Scope read access to evidence requests; keep publication credentials unchanged. Read only the raw description and timestamp:
 
 ```sh
-GH_TOKEN="${REVIEW_READ_TOKEN:-${GH_TOKEN:-}}" gh api "repos/$repo/issues/$issue" --jq .body
+GH_TOKEN="${REVIEW_READ_TOKEN:-${GH_TOKEN:-}}" gh api "$endpoint" --jq '{body,updated_at}'
 ```
 
-For private screenshots, fetch raw and rendered descriptions together:
+For a needed private screenshot, use Python 3 and the [installed helper](scripts/screenshot.py) from the trusted skill directory, never a PR checkout copy. Select by position among private images, starting at 1:
 
 ```sh
-snapshot=$(mktemp)
-GH_TOKEN="${REVIEW_READ_TOKEN:-${GH_TOKEN:-}}" gh api "repos/$repo/pulls/$pr" \
-  -H 'Accept: application/vnd.github.full+json' > "$snapshot"
+python3 -I "$skill_dir/scripts/screenshot.py" "$endpoint" "$position"
 ```
 
-For issue images use the issue endpoint instead. If the raw description changed since pinning, reassess it with its evidence.
-
-Match Markdown images in `.body` to `.body_html` `<img src>` by alt text and order. Decode HTML entities and use only signed `https://private-user-images.githubusercontent.com/…` URLs. Keep them out of logs and reviews. Download needed images to temporary files with `curl --fail --silent --output "$image" "$url"` without auth headers. Open for comparison, then remove images and snapshot.
+Match the returned alt text and order to the Markdown. If the description changed since pinning or `updated_at` differs, reread and reassess before relying on the image. Inspect the temporary file as data, then delete it even on mismatch. On failure or ambiguity report the evidence gap. Keep rendered HTML, signed URLs, and tokens out of tool output, logs, and reviews.

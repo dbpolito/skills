@@ -28,9 +28,7 @@ Remove gaps only after completion and verification; incomplete or untested behav
 
 Keep ordinary Markdown, relative links, config, generated output, runtime dependencies, and ignore rules inside `docs/`. New viewers use visible navigation with Overview first, expanded groups, Search/Mermaid enabled, and the AI Assistant disabled. Preserve existing viewer preferences.
 
-Run build and validation from `docs/`, repeat the build to detect output rescanning, and inspect schema/plugin warnings. A successful build alone does not prove plugins loaded. If bundled dependencies fail through `npx`, report the blocker and offer a local dependency rather than silently adding one. Browser checks require authorization; server lifetime stays under user control.
-
-Browse from the repository root with `(cd docs && npx @docmd/core dev)`.
+Verify the [viewer prerequisites](../index.md#browse-locally) before any viewer command. If any are uncertain, finish static checks and report skipped viewer checks. Otherwise run build and validation from `docs/`, repeat the build to detect output rescanning, and inspect schema/plugin warnings. A successful build alone does not prove plugins loaded. Browser checks require authorization; server lifetime stays under user control.
 
 ## Evidence
 

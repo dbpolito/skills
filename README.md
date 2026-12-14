@@ -8,7 +8,7 @@ npx skills add dbpolito/skills
 
 Skill directory and manifest names follow the skill manifest convention: lowercase letters, numbers, and hyphens (for example, `get-pr-ready`), with the directory matching the manifest's `name`.
 
-Product documentation starts at [Overview](docs/index.md). Browse it locally with `(cd docs && npx @docmd/core dev)` from the repository root.
+Product documentation starts at [Overview](docs/index.md). See [Browse locally](docs/index.md#browse-locally) for viewer prerequisites and commands.
 
 | Skill | Purpose |
 | --- | --- |
@@ -35,7 +35,7 @@ On a project without product docs, invoke `@doc-driven`. It inspects the project
 - **Specify:** ask “use doc-driven specify to describe …”. The agent reads related docs and consumers, edits only documentation, and stops for review.
 - **Implement:** after approval, ask “use doc-driven implement for the approved …”. The agent updates implementation and tests, reports discrepancies, and reconciles verified behavior without silently changing requirements.
 
-Edit product docs directly to describe the desired behavior, then review the documentation diff before implementation. Shared rules have one owner with links from consumers; known implementation gaps remain visible. No separate specs, proposal sections, or status labels are needed. Initialization creates `docs/docmd.config.json` with visible navigation, Search/Mermaid enabled, and the AI Assistant disabled. Viewer output, runtime dependencies, and their ignore rules stay inside `docs/`. Browse with `(cd docs && npx @docmd/core dev)` from the repository root.
+Edit product docs directly to describe the desired behavior, then review the documentation diff before implementation. Shared rules have one owner with links from consumers; known implementation gaps remain visible. No separate specs, proposal sections, or status labels are needed. Initialization creates `docs/docmd.config.json` with visible navigation, Search/Mermaid enabled, and the AI Assistant disabled. Viewer output, runtime dependencies, and their ignore rules stay inside `docs/`. If viewer prerequisites cannot be verified, initialization finishes with static checks.
 
 Source: [`skills/doc-driven/SKILL.md`](skills/doc-driven/SKILL.md).
 
@@ -76,7 +76,7 @@ npx skills add dbpolito/skills --skill review review-pr -g -a opencode
 npx opencode-ci@latest run --auto --skill review-pr 'Review and publish findings for PR #123 in owner/repo'
 ```
 
-Requires `git`, authenticated `gh`, `jq`, the PR head checked out, and enough Git history to find its merge base. The publishing account needs permission to submit PR reviews. See [private evidence and CI permissions](docs/skills/review-pr.md#private-github-evidence) for linked issues and screenshots.
+Requires `git`, authenticated `gh`, `jq`, the PR head checked out, and enough Git history to find its merge base. The publishing account needs permission to submit PR reviews. Private screenshots additionally require Python 3. See [private evidence and CI permissions](docs/skills/review-pr.md#private-github-evidence).
 
 ### Run in CI
 

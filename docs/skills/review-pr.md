@@ -28,7 +28,7 @@ Check freshness immediately before posting and after publication. Skip only an e
 
 ## Private GitHub evidence
 
-The skill reads linked issues and downloads needed screenshots during review. Raw private attachment URLs can return 404 even when the token can read the PR. GitHub's rendered description provides signed URLs; the skill uses the [GitHub API](https://docs.github.com/en/rest/pulls/pulls#get-a-pull-request) to get them.
+Raw private attachments can return 404 even with PR access. The installed Python 3 helper reads GitHub's rendered description internally and downloads the selected image directly from GitHub's private image host without forwarding credentials or following redirects. Only a temporary file path, alt text, and update timestamp return to the reviewer. The reviewer verifies the match, deletes the file after inspection, and reports unavailable evidence.
 
 The example uses one `GITHUB_TOKEN` with `contents: read` for checkout, `issues: read` for linked tickets, and `pull-requests: write` for reading PR evidence and publishing reviews. If a GitHub App publishes reviews, give the workflow token `pull-requests: read` instead and pass it as `REVIEW_READ_TOKEN` in the review step:
 
