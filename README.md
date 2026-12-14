@@ -67,6 +67,8 @@ Source: [`skills/review-loop/SKILL.md`](skills/review-loop/SKILL.md).
 
 Review an existing pull request independently, then reconcile previous feedback and publish one formal GitHub review. It traces changed behavior through callers, state, and dependencies, checks potential defects against counterevidence, and reports concrete failures with concise inline comments.
 
+Follow-ups reuse coverage across compatible base updates and inspect merge resolutions and affected interactions. Complete four- and five-star reviews can approve when no findings block and required gates pass. Non-blocking findings stay visible and count toward the grade.
+
 It keeps tracked files and pinned revisions unchanged and reads test code without running it by default. Tests and setup commands require an explicit user request; requested test runs stay safe, targeted, and within scope. Reviews include a star grade, coverage summary, and revision details with the full model reference, including any variant (or `unknown` when unavailable). Material gaps produce **Review incomplete**, never an approval. Existing unresolved findings and explicitly deferred risks remain visible across reruns.
 
 ### Install and run
@@ -225,7 +227,7 @@ Source: [`skills/review-pr/SKILL.md`](skills/review-pr/SKILL.md).
 
 ## get-pr-ready
 
-Keep working on an existing pull request until its branch includes the latest base, required CI checks pass, required reviews are approved, and no actionable feedback remains.
+Prepare an existing pull request for merge by updating its base, checking required CI and approvals, and fixing blocking feedback. Non-blocking findings are reported separately. If more work remains after three push/review rounds or two unsuccessful fixes for the same contract, the agent pauses for your decision.
 
 The skill uses `gh` to inspect CI and review threads. It merges the latest base when behind, verifies feedback, tests and pushes fixes, then replies with commit links and validation results. It rechecks the base and head, handles actionable issues before waiting, and reports blockers. It never self-approves or dismisses reviews. Resolving fixed threads and merging a ready PR each require an explicit request.
 

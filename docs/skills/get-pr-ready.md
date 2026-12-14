@@ -8,7 +8,7 @@ Confirm the repository and head branch, preserve local work, and inspect failed 
 
 Fetch the latest base from the base repository. Merge it when its tip is not an ancestor of the PR head, even without reported conflicts. Respect repository history policy and do not rewrite published history without authorization.
 
-Verify feedback against current code. Fix CI blockers, violated PR requirements, and material regressions introduced or worsened by the PR. Include sibling paths only when they share the root cause and break the same requirement or existing contract. Keep advisory feedback out of the fix loop. Get user approval before widening scope for a redesign, new contract, or product tradeoff. Test at the affected entry points or enforcement boundaries, then commit and push cohesive fixes.
+Verify feedback against current code. Fix CI blockers, violated PR requirements, and blocking regressions introduced or worsened by the PR. Cover sibling paths and state transitions that break the same contract. Report non-blocking feedback separately. Get user approval before widening scope for a redesign, new contract, or product tradeoff. Test at the affected entry points or enforcement boundaries, then batch cohesive commits with any base update in one push.
 
 Before each push, compare outgoing commits against the latest remote PR head. Push only the base update and in-scope fixes. Stop and report a blocker if the push would include unrelated local work.
 
@@ -20,7 +20,9 @@ Wait in the foreground. If a watch times out or disconnects, refresh its status 
 
 ## Ready state and limits
 
-The PR is ready only when its head includes the freshly fetched base tip, required checks pass, required reviews are approved, and no actionable feedback or required acceptance gap remains. Report human or external blockers rather than pushing or triggering a review just to get a different verdict. Disclose advisory gaps separately.
+The PR is ready only when its head includes the freshly fetched base tip, required checks pass, required reviews are approved, and no blocking feedback or required acceptance gap remains. Report human or external blockers rather than pushing or triggering a review just to get a different verdict. Disclose advisory gaps separately.
+
+Pause for a decision if work remains after three push/review rounds by default or two unsuccessful fixes for the same contract. Count base-update pushes, exclude same-head retries and retain the count across resumed work. Report progress, blockers, findings and validation before asking how to proceed.
 
 Disagreements need evidence in the original thread. Accepted or deferred risks require an explicit user decision. Leave resolution to reviewers unless requested; never resolve an unfixed concern, self-approve, or dismiss reviews.
 

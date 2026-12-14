@@ -8,7 +8,7 @@ Branch reviews compare the requested candidate with its merge base against the s
 
 A full pass assesses the selected diff independently before reading earlier findings. Follow-ups inspect the delta and active findings, carrying forward unchanged coverage and explicit decisions. Without a reliable baseline, start a full pass.
 
-Trace observable behavior, check sibling paths, and look for evidence disproving each candidate. Report only material violations introduced or worsened by the change. Give each root cause a severity, location, trigger, impact, and required behavior. Separate optional improvements.
+Trace observable behavior, check sibling paths and distinct state transitions sharing the failed assumption, and look for evidence disproving each candidate. Report verified variants together. Give each root cause a severity, blocking disposition, location, trigger, impact, and required behavior. Separate optional improvements.
 
 ## Verdict
 
@@ -19,6 +19,8 @@ Trace observable behavior, check sibling paths, and look for evidence disproving
 | One high: normal-use regression or broken supported contract | ★★★☆☆ |
 | Multiple high | ★★☆☆☆ |
 | Any critical: security exposure, data loss, broken deployment, severe customer impact | ★☆☆☆☆ |
+
+Critical and high findings block. Medium findings still count toward the grade, but can be non-blocking when impact is bounded, the workflow remains usable, and acceptance, security and data integrity guarantees hold. Consider combined impact.
 
 Disclose accepted or deferred risks without lowering the grade. Missing evidence that blocks assessment of material behavior or an explicit acceptance criterion means **Review incomplete**. Grade code separately only if its coverage is complete. Five stars does not establish that tests or CI passed.
 

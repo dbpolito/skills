@@ -14,7 +14,7 @@ Use the caller's pinned comparison, requirements, exclusions, and review mode wh
 - **No target:** Inspect `git diff`, `git diff --cached`, and untracked files from `git status --short -uall`. Distinguish staged results from the combined working tree.
 - **Branch:** Pin the requested base and candidate. Use HEAD for the current branch and the repository default branch for an omitted base. Compare `git diff <base>...<candidate>` and read files at the candidate revision, even when another branch is checked out.
 - **Commit:** Inspect `git show --diff-merges=first-parent --root <sha>` and read files at that revision. This shows what a merge introduced relative to its first parent. Use a different parent if explicitly requested.
-- **PR:** Use `gh pr view --json title,body,baseRefOid,headRefOid` for requirements and base/head SHAs. Check `gh pr diff` against those revisions and read pinned contents, not an unrelated checkout.
+- **PR:** Use `gh pr view --json title,body,baseRefOid,headRefOid` for requirements and base/head SHAs. Check `gh pr diff` against those revisions. For oversized diffs use local Git at the pinned merge base and head. Read pinned contents, not an unrelated checkout.
 
 Clarify ambiguous targets. Report an empty scope without grading it.
 
@@ -28,7 +28,8 @@ Clarify ambiguous targets. Report an empty scope without grading it.
 2. Trace supported entry points through callers, shared state, and consumers to observable effects. Check boundaries, races, permissions, and how failures reach callers. Read tests for affected guarantees and failure paths. Helper assertions alone don't prove end-to-end behavior.
 3. Compare with the original base to prove introduction or worsening. Require a concrete trigger and a material violation of a requirement or supported contract. For performance claims, identify a realistic workload and the costly operation.
 4. Try to disprove each claim using protections, intent, tests, comparable implementations, and dependency behavior at the installed version. Identify the behavior a convention protects before treating a deviation as a defect.
-5. Check siblings sharing the failed assumption and contract. On follow-ups compare with the reviewed version too: distinguish incomplete fixes, regressions **introduced by this revision**, and **previously missed** defects. Reopen settled concerns only for new evidence or distinct failure modes.
+5. For each defect or attempted fix, state the rule that must hold. Trace sibling paths and materially different transitions that depend on that rule in the same pass. For example, when a saved selection goes stale, compare partial and total replacement through save, reload and reuse. Include verified variants together and identify any unverified boundary.
+6. On follow-ups distinguish unresolved findings, incomplete fixes, regressions introduced by the revision, and previously missed defects. Compare against the reviewed version before assigning origin. Reopen settled concerns only for new evidence or distinct failure modes.
 
 Finish when every scoped behavior is assessed and each candidate verified, disproved, or recorded as a specific gap.
 
@@ -45,5 +46,7 @@ After reconciling any prior feedback, grade active findings (new or unresolved).
 | One high | ★★★☆☆ |
 | Medium only: meaningful edge-case defects | ★★★★☆ |
 | None | ★★★★★ |
+
+Label each active finding **blocking** or **non-blocking** and explain why. Critical and high findings always block. A medium finding is non-blocking only when the impact is bounded, the supported workflow remains usable, and no acceptance requirement, security boundary or data integrity guarantee is violated. Consider combined impact. If that case isn't established, mark it blocking. Non-blocking defects still count toward the grade.
 
 Use **Review incomplete** only when missing evidence blocks assessment of material behavior or an explicit acceptance criterion. Explain what's unverified and why. If code coverage is incomplete, report verified findings without a grade. If only a separate criterion is blocked, give the code grade separately. Routine unrun tests in static review are advisory.

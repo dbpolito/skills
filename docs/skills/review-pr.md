@@ -6,11 +6,13 @@ Install with `--skill review review-pr`. Provide a repository and PR, or supply 
 
 Pin full base/head SHAs and confirm checkout HEAD matches the PR head. Conflicting targets, missing history, mismatched checkouts, closed/draft PRs, or changed revisions stop the review. A synthetic merge checkout must be corrected by the caller, not by the reviewer.
 
-Select and log the scope before opening either diff. On a first or explicitly fresh review, investigate the full merge-base-to-head diff independently before reading prior findings or discussion. On a follow-up, reuse a matching prior review with the same base and merge base, an ancestral reviewed head, and documented coverage. Review the delta and prior active findings. Expand only when the delta or new evidence puts a specific requirement or existing supported behavior in doubt. State the reason for a full pass in the review.
+Select and log the scope before opening a diff. Review in full on a first or explicitly fresh review, or when no reliable comparison exists. Otherwise reuse documented coverage from an ancestral or identical reviewed head, even if approval was dismissed. Review the delta, active findings and affected behavior.
+
+When the base advances compatibly, compare both PR diffs and the changes between heads and between bases. Inspect merge resolutions, dropped behavior and cross-file interactions. Broaden only where coverage is invalidated. Explicit test requirements still apply independently of investigation scope.
 
 Load [Review](review.md) for the selected investigation. If unavailable, use the automation failure procedure.
 
-Then reconcile previous reviews and all paginated discussion. Deduplicate root causes, verify fixes across affected paths, retain unresolved findings, and disclose accepted/deferred risks with explicit author decisions. Thread status or prior approval alone proves neither a fix nor correctness.
+Reconcile paginated discussion using the `review-pr-state` JSON comment to locate active findings, coverage, gaps, decisions and new or edited feedback. Reconcile all history if the index is unusable; older reviews with identifiable coverage still support incremental investigation. Keep stable IDs across variants. Verify fixes and explicit decisions against the evidence. Thread status or prior approval alone proves neither a fix nor correctness.
 
 ## Action boundaries
 
@@ -22,7 +24,7 @@ Publish one formal review, or a failure comment when publication fails. Do not m
 
 Apply the [shared grading and completeness rules](review.md#verdict) after reconciling history. Anchor new findings to a small valid diff range where possible. Put off-diff findings and advisory suggestions in the body.
 
-The body includes coverage/reasoning, the baseline link on follow-ups, full pinned revisions, revision markers, execution metadata when supplied, and the full model reference including variant, or `unknown`. Publish `APPROVE` only for complete five-star reviews; otherwise `COMMENT`. Explicit self-approval rejection permits retrying as `COMMENT`.
+The body includes coverage/reasoning, the baseline link on follow-ups, full pinned revisions, revision markers, execution metadata when supplied, and the full model reference including variant, or `unknown`. Publish `APPROVE` for complete four- or five-star reviews with no blockers, no known required check failures and all acceptance and caller gates satisfied. Otherwise publish `COMMENT`. Explicit self-approval rejection permits retrying as `COMMENT`.
 
 Check freshness immediately before posting and after publication. Skip only an equivalent publication by the same reviewer for the same revisions. Confirm responses and refetch history after uncertain submissions; never retry blindly. If publication fails, post a deduplicated **Review automation failure** comment only when the PR is still current, open, and non-draft. Return the grade/completeness, finding counts, and review URL or reason nothing was published.
 
