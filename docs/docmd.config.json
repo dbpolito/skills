@@ -19,6 +19,7 @@
         { "title": "Get PR ready", "path": "/skills/get-pr-ready" },
         { "title": "Create PR", "path": "/skills/create-pr" },
         { "title": "Ship", "path": "/skills/ship" },
+        { "title": "Support ticket reply", "path": "/skills/support-ticket-reply" },
         { "title": "Worktree", "path": "/skills/worktree" },
         { "title": "Rift", "path": "/skills/rift" },
         { "title": "Remove slop", "path": "/skills/rmslop" },

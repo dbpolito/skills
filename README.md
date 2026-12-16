@@ -18,6 +18,7 @@ Product documentation starts at [Overview](docs/index.md). See [Browse locally](
 | [get-pr-ready](#get-pr-ready) | Fix CI failures and work through review feedback. |
 | [create-pr](#create-pr) | Create a PR with a concise title and body from the final branch changes. |
 | [ship](#ship) | Handle the ticket, open a PR and merge when ready. |
+| [support-ticket-reply](#support-ticket-reply) | Draft a customer reply and ask before sending or resolving the ticket. |
 | [worktree](#worktree) | Create a worktree and move the current OpenCode session into it. |
 | [rift](#rift) | Archived; use [worktree](#worktree) instead. |
 | [rmslop](#rmslop) | Remove AI-generated code slop from uncommitted changes or a branch diff. |
@@ -275,6 +276,16 @@ npx skills add dbpolito/skills --skill ship create-pr get-pr-ready
 ```
 
 Source: [`skills/ship/SKILL.md`](skills/ship/SKILL.md).
+
+## support-ticket-reply
+
+```sh
+npx skills add dbpolito/skills --skill support-ticket-reply
+```
+
+Ask **“Draft a reply to this support ticket”** with a link or use `@support-ticket-reply` in the session where you investigated the issue. The skill uses `humanizer` when available. It shows the reply for approval and keeps the ticket open if anything is pending.
+
+Source: [`skills/support-ticket-reply/SKILL.md`](skills/support-ticket-reply/SKILL.md).
 
 ## worktree
 
