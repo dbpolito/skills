@@ -13,9 +13,9 @@ Check the facts against the session and available evidence. A merge alone doesn'
 
 ## Draft for approval
 
-Write one concise, friendly reply in the customer's language and tone. Greet them by first name when known. Lead with the answer or current status in their words. If earlier advice missed the issue, own it briefly. Give the next step when useful, or ask for the smallest detail needed to proceed. Keep internal notes, private data, and unsupported promises out of the reply.
+Greet the customer by first name when known. Match their language and tone. Default to **one short sentence** after the greeting. Add only what they need to understand the answer or take the next step. Keep internal notes, private data, and unsupported promises out.
 
-Use `humanizer` in embedded mode before showing each draft or revision. If unavailable, read it back, cut stock phrases and repeated background, and preserve the facts and the user's voice.
+Use `humanizer` in embedded mode when available. Trim each draft before showing it.
 
 Show the exact customer-facing message in a `text` block with the verified ticket link outside it. For draft-only requests or when sending is unavailable, stop there. Otherwise explain any sender identity constraints and ask one question:
 
